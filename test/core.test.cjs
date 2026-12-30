@@ -6,6 +6,12 @@ test('seeded inputs replay exactly; different seeds change the input', () => {
   assert.notDeepEqual(lab.values(18, 42), lab.values(18, 43));
   assert.deepEqual(lab.terrain(9), lab.terrain(9));
 });
+test('changing travel costs leaves the seeded walls unchanged', () => {
+  for (const seed of [0, 9, 42, 999999]) {
+    const mixed = lab.terrain(seed, true), equal = lab.terrain(seed, false);
+    assert.deepEqual(equal.cells, mixed.cells.map(cost => cost === 0 ? 0 : 1));
+  }
+});
 test('both sorts preserve the input and end in sorted order across duplicates and random seeds', () => {
   for (const algorithm of ['bubble', 'insertion']) for (let seed = 0; seed < 25; seed++) {
     const input = lab.values(18, seed), copy = [...input];
