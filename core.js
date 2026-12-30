@@ -53,7 +53,12 @@
   }
   function terrain(seed, weighted = true) {
     const rng = random(seed), width = 12, height = 8;
-    const cells = Array.from({ length: width * height }, () => rng() < 0.15 ? 0 : weighted && rng() < 0.35 ? 7 : 1);
+    const cells = Array.from({ length: width * height }, () => {
+      if (rng() < 0.15) return 0;
+      // Draw even in equal-cost mode so subsequent wall positions stay the same.
+      const cost = rng() < 0.35 ? 7 : 1;
+      return weighted ? cost : 1;
+    });
     // A guaranteed traversable route; deliberately expensive when weights are enabled.
     for (let x = 0; x < width; x++) cells[x] = weighted && x > 0 && x < width - 1 ? 7 : 1;
     for (let y = 0; y < height; y++) cells[y * width + width - 1] = 1;

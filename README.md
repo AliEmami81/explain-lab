@@ -78,7 +78,8 @@ held key is outside the array; the final multiset is preserved.
 ### Pathfinding
 
 A generated 12×8 grid has four-direction movement, blocked cells and positive
-entry costs of 1 or 7. A traversable route is guaranteed. BFS minimizes the number
+entry costs of 1 or 7. Switching travel costs keeps the walls fixed for the same
+seed. A traversable route is guaranteed. BFS minimizes the number
 of edges and ignores weights when choosing a route. Dijkstra minimizes the sum of
 entry costs. The start cell's cost is excluded. Tie-breaking is deterministic.
 
@@ -113,7 +114,8 @@ counterexample over decorative animation.
 npm test
 ```
 
-Eight test groups cover deterministic inputs, final sort order and preservation,
+Nine test groups cover deterministic inputs, fixed walls across travel costs,
+final sort order and preservation,
 counter monotonicity, a weighted-path counterexample, uniform-grid agreement,
 path validity, unreachable goals, start=goal and invalid inputs. Randomized cases
 use fixed seeds for replay. CI runs on Windows/Linux with Node.js 22/24.
